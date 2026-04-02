@@ -1,0 +1,588 @@
+---
+title: ""
+output: 
+  html_document:
+    toc: true
+    toc_float: true  # La tabla de contenido flotará en el lado
+    toc_depth: 3    # Muestra hasta 3 niveles de encabezados
+date: ""
+---
+<style>
+body {
+  background-color: #f0f8ff !important; /* Azul claro */
+}
+</style>
+
+<style>
+  .encuadrar-texto {
+    border: 2px solid #000000; /* Color y grosor del borde */
+    padding: 10px;             /* Espaciado interno alrededor del texto */
+    margin: 10px 0;            /* Espaciado externo alrededor del cuadro */
+    border-radius: 5px;        /* Bordes redondeados (opcional) */
+    background-color: #f9f9f9; /* Color de fondo (opcional) */
+  }
+</style>
+
+<div class="encuadrar-texto">
+
+<div style="text-align: center;">
+<img src="Logo_empírica.jpg" alt="Descripción de la imagen" width="125" height="125">
+
+</div>
+<span style="font-size: 19px;display: block;font-weight: bold;text-align: center;">Análisis Estadístico con R</span>
+<span style="font-size: 13px;display: block;font-weight: bold;text-align: center;">MÓDULO I: DESCRIPCIÓN DE DATOS POR MEDIO DE GRÁFICAS</span>
+<span style="font-size: 13px;display: block;text-align: center;">Anyelo R. Taveras de la Rosa.</span>
+</div>
+
+<style>
+/* Estilo de los títulos h3 en el cuerpo del documento */
+body h2 {
+  font-weight: bold !important;
+  background-color: #f0f8ff  !important;
+  border: 4px solid black !important;
+  text-align: center !important;
+  padding: 12px !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 17px !important;
+  border-radius: 8px !important;}
+
+
+/* Estilo de los títulos h3 en el cuerpo del documento */
+body h3 {
+  font-weight: bold !important;
+  background-color: #D3D3D3 !important;
+  border: 2px solid black !important;
+  text-align: left !important;
+  padding: 10px !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 15px !important;
+  border-radius: 8px !important;}
+
+/* Estilos generales del TOC (lista interna) */
+#TOC {
+  font-family: Arial, sans-serif;
+  font-weight: bold !important;
+  color: black !important;
+  font-size: 14px;
+  max-width: 250px;}
+</style>
+
+## 1.	EJERCICIOS: Vectores
+
+### 1.1 Cree los siguientes objetos de tipo vector
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**a)	Vec1 con los números: 3, 10, -5, 4, 8.**</div>
+
+```{r}
+#--------creando vector 1---------------
+Vec1 <- c(3, 10, -5, 4, 8)
+Vec1
+```
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**b)	Vec2 con los números: 5, -6, NA, 3, 11.**</div>
+
+```{r}
+#--------creando vector 2---------------
+Vec2 <- c(5, -6, NA, 3, 11)
+Vec2
+```
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**c)	Vec3 con la sequencia -5 a 5 cada 0.5**</div>
+
+```{r}
+#--------creando vector 3---------------
+Vec3 <- c(seq(-5, 5, by = 0.5))
+Vec3
+```
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**d)	Vec4 con las 5 vocales.**</div>
+
+```{r}
+#--------creando vector 4---------------
+Vec4 <- c("A", "E", "I", "O", "U")
+Vec4
+```
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**e)	Vec5 con los días de la semana.**</div>
+
+```{r}
+#--------creando vector 5---------------
+Vec5 <- c("LUNES", "MARTES", "MIERCOLES", "JUEVES", "VIERNES")
+Vec5
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**f)	Indique el tamaño del vector Vec1.**</div>
+
+```{r}
+#--------creando vector 6---------------
+length(Vec1)
+```
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**g)	Indique el elemento de la posición 3 del vector Vec2.**</div>
+
+```{r}
+#--------creando vector 7---------------
+Vec2[3]
+```
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**h)	Agregue el número 5.5 al vector Vec3.**</div>
+
+```{r}
+#--------Conociendo su tamaño---------------
+length(Vec3)
+#--------Agregando un nuevo valor--------------
+Vec3[22]=5.5
+Vec3
+```
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**i)	Cambiar la i por un 4, en el vector Vec4.**</div>
+
+```{r}
+#--------creando vector 10---------------
+Vec4[3]=4
+Vec4
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**j)	Cree un nuevo vector llamado Vec6 que sea igual a la suma de los vectores Vec1 y Vec2.**</div>
+
+```{r}
+#--------creando vector 11--------------
+Vec6 <- Vec1 + Vec2
+Vec6
+```
+
+## 2.	EJERCICIOS: Operaciones aritméticas 
+
+### 2.1 Para cada caso cree una variable cuyo valor se genere usando la fórmula correcta para solucionar el problema que se indica.
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**a)	Calcular la hipotenusa de un triángulo rectángulo cuyos catetos mayor y menor miden 4cm y 3cm respectivamente.**</div>
+
+```{r}
+#--------Calcular la Hipotenusa--------------
+cmy <- 4
+cmn <- 3 
+
+h <- sqrt(cmy^2 + cmn^2)
+h
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**b)	Calcular el área del triángulo rectángulo dadas su base = 6cm y altura = 4cm. **</div>
+
+```{r}
+#--------Calcular el area del triángulo--------------
+base <- 6
+altura <- 4 
+
+area <- (base * altura) / 2
+area
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**c)	Calcular el interés simple y el monto final a pagar de un préstamo de DOP$50,000 a 6 meses a una tasa del 10%. **</div>
+
+```{r}
+#--------Calculo de interes --------------
+##datos 
+P <- 50000
+ts <- 6/12
+r <- 0.10
+
+##Clculo interes
+I <- P * r * ts
+I
+##Calculo monto final 
+M <- P + I
+M
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**d)	Al adquirir un vehículo cuyo precio es de 8,800 €, nos hacen un descuento del 7.5%. ¿Cuánto hay que pagar por el vehículo?**</div>
+
+```{r}
+#--------Calculo descuento --------------
+##datos 
+Ps <- 8800
+Td <- 0.075
+
+##Clculo del descuento
+Des <- Ps*Td
+Des
+##Calculo monto final 
+M <- Ps-Des
+M
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**e)	Se vende un artículo con una ganancia del 15% sobre el precio de costo. Si se ha comprado en 80 €. Halla el precio de venta.**</div>
+
+```{r}
+# Datos
+PC <- 80
+g <- 0.15
+
+# Precio de venta
+PV <- PC * (1 + g)
+
+PV
+```
+
+## 3.	EJERCICIOS: Jeans
+
+### Un fabricante de jeans (pantalones vaqueros) tiene plantas en California, Arizona y Texas. Un grupo de 30 pares de jeans se selecciona al azar de entre la base de datos computarizada, registrándose el estado en el que se produce:
+
+```{r}
+tabla_jeans <- c("CF", "AR", "AR",	"TX", "CF",	"CF", "CF",	"CF", "TX", "TX",	"TX",	"AR", "AR",	 "AR", "CF", "AR",	 "TX",	"TX", "CF",	 "AR",	 "TX",	 "TX",	 "TX",	"CF", "CF",	 "AR", "AR", "TX", "CF", "CF")
+print(tabla_jeans)
+
+# Creando una tabla de frecuencia absoluta
+Tabla1.1 = table(tabla_jeans)
+cbind(Tabla1.1)
+
+# Creando una tabla de frecuencia relativa
+tabla1.2 <-prop.table(x=Tabla1.1)
+cbind(tabla1.2)
+
+# Mostrando ambas tablas juntas
+cbind(Tabla1.1,tabla1.2)
+
+tabla1.3 <- cbind(Tabla1.1,tabla1.2,paste(tabla1.2*100,"%",sep=""))
+tabla1.3
+
+# Cargando libreria 
+library(knitr)
+library(kableExtra)
+library(dplyr)
+library(ggplot2)
+
+Data_jeans <- tibble(
+  Plantas = unique(tabla_jeans),
+  "Frecuencia Absoluta" = as.numeric(Tabla1.1),
+  "Frecuencia Relativa" = paste(tabla1.2*100,"%",sep=""))
+
+# Crear la tabla HTML con kableExtra
+html_tabla <- Data_jeans  %>%
+  kable("html", escape = FALSE, col.names = c("Plantas", "Frecuencia Absoluta", "Frecuencia Relativa"), 
+  align = "c", table.attr = "style='border-collapse: collapse;'") %>%  # Alineación al centro
+  kable_styling(full_width = FALSE, position = "center") %>%
+  column_spec(1, bold = TRUE) %>%  # Columna 1 en negrita
+  column_spec(1:3, border_right = TRUE) %>%  # Agregar bordes verticales a las columnas
+  row_spec(0, background = "#D3D3D3", color = "black", bold = TRUE) %>%  # Fila de encabezado
+  row_spec(0, extra_css = "border-top: 2px solid black;") %>%  # Borde inferior en fila 0
+  row_spec(0, extra_css = "border-bottom: 2px solid black;") %>%  # Borde inferior en fila 0
+  add_header_above(c("TABLA 1." = 1, "Plantas de producion de Jeans" = 2), 
+                   bold = TRUE, align = "c", color = "black", font_size = 16) 
+
+html_tabla
+```
+
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**a)	¿Cuál es la unidad experimental?**</div>
+ 
+```{r}  
+cat("La unidad experimental es cada par de jeans seleccionado, es decir, cada observación (CF, AR o TX) corresponde a un par de jeans específico dentro de la muestra.")
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**b)	¿Cuál es la variable que se mide?**</div>
+
+```{r}
+cat("El estado donde fue producido (California, Arizona o Texas).")
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**c)	 ¿Es cualitativa o cuantitativa?**</div>
+
+```{r}  
+cat("Es cualitativa.")
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**d)	Construya una gráfica de pastel para describir los datos.**</div>
+
+```{r}
+###creando el grafico de pastel 
+
+df_tabla <- as.data.frame(Tabla1.1)
+
+# Renombrar columnas 
+colnames(df_tabla) <- c("Plantas", "Cantidad")
+
+# Calcular porcentajes
+df_tabla$porcentajes <- round(df_tabla$Cantidad / sum(df_tabla$Cantidad) * 100, 1)
+
+ggplot(df_tabla, aes(x = "", y = Cantidad, fill = Plantas)) +
+  geom_bar(width = 1, stat = "identity") +
+  coord_polar("y") +
+  labs(title = "Cantidad de produccion de jeans por plantas") +
+  scale_fill_manual(values = c("orange", "purple", "cyan")) +
+  theme_void() +
+  theme(plot.title = element_text(hjust = 0.5)) +   # 🔹 Centrar título
+  geom_text(aes(label = paste(porcentajes, "%", sep = "")), 
+            position = position_stack(vjust = 0.5))
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**e)	Construya una gráfica de barras para describir los datos.**</div>
+
+```{r}
+### Construyendo grafico de barra
+Frecuencia_Absoluta = as.numeric(Tabla1.1)
+
+ggplot(Data_jeans, aes(x = Plantas, y = Frecuencia_Absoluta, fill = Plantas)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = Frecuencia_Absoluta), vjust = -0.5) +
+  labs(title = "Cantidad de produccion de jeans por plantas",
+       x = "",
+       y = "Frecuencia") +
+  scale_fill_manual(values = c("orange", "purple", "cyan", "red", "blue", "green")) +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank())
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**f)	Construya una gráfica de polígono de frecuencia para describir los datos.**</div>
+
+```{r}
+### Generando el greafico de poligono de frecuencia 
+
+ggplot(df_tabla, aes(x = Plantas, y = Cantidad, group = 1)) +
+  geom_line(aes(color = Plantas), size = 1) +
+  geom_point(aes(color = Plantas), size = 3) +
+  geom_text(aes(label = Cantidad), vjust = -0.5, color = "black") +
+  labs(title = "Polígono de Frecuencia de Produccion de Jeans",
+       x = "Plantas",
+       y = "Cantidad") +
+  scale_color_manual(values = c("orange", "purple", "cyan")) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5),
+    axis.ticks.y = element_blank()) +
+   theme(legend.position = "none")
+
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**g)	Construya una gráfica de puntos para describir los datos.**</div>
+
+```{r}
+# Crear grC!fico de puntos con ggplot2
+ggplot(df_tabla, aes(x = Plantas, y = Cantidad, color = Plantas)) +
+  geom_point(size = 3) +  # TamaC1o de los puntos
+  labs(title = "Gráfico de Puntos de Produccion de Jeans", x = "Plantas", y = "Cantidad") +
+  scale_color_manual(values = c("orange", "purple", "cyan")) + 
+  theme_minimal() +
+  geom_text(aes(label = Cantidad), vjust = -0.5, color = "black")  + # Agregar etiquetas
+   theme(legend.position = "none") 
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**h)	¿Qué proporción de los jeans se hace en Texas?**</div>
+
+```{r}
+ggplot(df_tabla, aes(x = "", y = Cantidad, fill = Plantas)) +
+  geom_bar(width = 1, stat = "identity") +
+  coord_polar("y") +
+  labs(title = "Proporcion de produccion de jeans por plantas") +
+  scale_fill_manual(values = c("orange", "purple", "cyan")) +
+  theme_void() +
+  theme(plot.title = element_text(hjust = 0.5)) +   # 🔹 Centrar título
+  geom_text(aes(label = paste(porcentajes, "%", sep = "")), 
+            position = position_stack(vjust = 0.5))
+cat("La proporcion de jean hechos en Texas es 33.3%")
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**i)	¿Cuál estado produjo más jeans del grupo?**</div>
+
+```{r}
+ggplot(Data_jeans, aes(x = Plantas, y = Frecuencia_Absoluta, fill = Plantas)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = Frecuencia_Absoluta), vjust = -0.5) +
+  labs(title = "Cantidad de produccion de jeans por plantas",
+       x = "",
+       y = "Frecuencia") +
+  scale_fill_manual(values = c("orange", "purple", "cyan", "red", "blue", "green")) +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank())
+cat("El estado que mas produjo jean fue el estado de Arizona (AR)")
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**j)	Si se desea averiguar si las tres plantas produjeron iguales números de jeans, o si una produjo más jeans que las otras, ¿cómo se pueden usar las gráficas de las partes c y d para ayudar? ¿Qué conclusiones puede el lector sacar de estos datos?**</div>
+
+```{r}
+cat("Las gráficas de pastel y de barras permiten comparar la distribución de la producción de jeans entre los estados.
+El gráfico de pastel muestra las proporciones, mientras que el gráfico de barras permite comparar las cantidades de manera directa.
+Mientras en cantidad el estado de Arizona produce mas jean en cuanto a proporcion el estado de california produce mas")
+```
+
+## 4.	EJERCICIOS: Religión organizada.
+### Las estadísticas de las religiones del mundo son aproximaciones muy vagas, dado que muchas religiones no dan seguimiento a sus miembros. Una estimación de estos números (en millones) se muestra en la tabla siguiente:
+
+```{r}
+Religion <- c("Budismo", "Cristianismo", "Hinduismo", "Islamismo", "Judaísmo", "Sijismo", "Otras")
+Miembors_Millones <- c(375, 2100, 851, 1300, 15, 25, 21)
+
+Religion_Mundo <- data.frame(Religion, Miembors_Millones)
+Religion_Mundo
+
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**a)	Construya una gráfica de pastel para describir el total de miembros en las religiones organizadas del mundo.**</div>
+
+```{r}
+
+Religion_Mundo$porcentajes <- round(Religion_Mundo$Miembors_Millones / sum(Religion_Mundo$Miembors_Millones) * 100, 1)
+
+ggplot(Religion_Mundo, aes(x = "", y = Miembors_Millones, fill = Religion)) +
+  geom_bar(width = 1, stat = "identity") +
+  coord_polar("y") +
+  labs(title = "Total de mienbros registrados por religiones ") +
+  scale_fill_manual(values = c("orange", "purple", "cyan","red","blue","yellow", "green")) +
+  theme_void() +
+  theme(plot.title = element_text(hjust = 0.5)) +    # 🔹 Centrar título
+  geom_text(aes(label = paste(porcentajes, "%", sep = "")), 
+            position = position_stack(vjust = 0.5))
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**b)	Construya una gráfica de barras para describir el total de miembros en las religiones organizadas del mundo.**</div>
+
+```{r}
+# Creación de Grafico de Barra 
+ggplot(Religion_Mundo, aes(x = reorder(Religion, -Miembors_Millones), y = Miembors_Millones, fill = Religion)) +
+  geom_bar(stat = "identity") +
+  labs(title = "Miembros de religiones ", x = NULL, y = NULL) +
+  scale_fill_brewer(palette = "Set3") +  
+  theme_minimal() +
+  geom_text(aes(label = Miembors_Millones), vjust = -0.5) +  
+   theme(
+    plot.title = element_text(hjust = 0.5),  
+    axis.text.x = element_blank(),           
+    axis.ticks.x = element_blank(),          
+    axis.title.x = element_blank(),          
+    panel.grid = element_blank())             
+```
+
+## 5. EJERCICIOS:	Salario base anual
+### Una escasez de candidatos ha requerido que se paguen sueldos más altos y se ofrezcan beneficios adicionales para atraer y retener a los superintendentes de los distritos escolares. Los datos siguientes muestran el sueldo base anual (miles) para los superintendentes en 24 distritos del área más grande de Rochester, Nueva York (The Rochester Democrat and Chronicle, 10 de febrero de 2008).
+
+## Use un ancho de clases igual a 8 para elaborar lo siguiente.
+
+```{r}
+sueldo_base <- c(388, 284, 274, 285, 278, 272, 202, 397, 366, 208, 215, 164, 368, 172, 282, 156, 278, 175, 270, 283, 488, 384, 474, 585)
+sueldo_base
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**a)	La distribución de frecuencia.**</div>
+
+```{r}
+cat("El mayor gasto en vacaciones es:",max(sueldo_base))
+```
+
+```{r}
+cat("El menor gasto en vacaciones es:",min(sueldo_base))
+```
+
+```{r}
+options(scipen = 999)
+num_clase <- (max(sueldo_base)-min(sueldo_base))/8
+num_clase
+```
+
+```{r}
+# Creando el factor
+factor_sueldo <- factor(cut(sueldo_base, breaks = min(sueldo_base)-10 + 8*(0:60), dig.lab = 10))
+print(factor_sueldo)
+```
+
+```{r}
+
+min_valor <- min(sueldo_base)
+max_valor <- max(sueldo_base)
+
+# Crear los lC-mites de los intervalos, por ejemplo, dividiendo el rango en 8 clases
+breaks <- as.integer(seq(min_valor, max_valor, length.out = 8))
+
+# Crear los intervalos
+intervalos <- cut(sueldo_base, breaks = breaks,,dig.lab = 10, include.lowest = TRUE)
+
+# Crear la tabla de frecuencias
+tabla_frecuencias <- table(intervalos)
+
+# Calcular la frecuencia relativa
+frecuencia_relativa <- prop.table(tabla_frecuencias)
+
+# Crear una tabla combinando frecuencia absoluta y frecuencia relativa
+tabla_resultado <- data.frame(
+  Intervalo = names(tabla_frecuencias),
+  Frecuencia = as.numeric(tabla_frecuencias),
+  Frecuencia_Relativa = paste(round(as.numeric(frecuencia_relativa) * 100, 1), "%", sep = ""))
+
+html_tabla <- tabla_resultado %>%
+  kable("html", escape = FALSE, col.names = c("Intervalo", "Frecuencia", "Frecuencia Relativa")) %>%
+  kable_styling(full_width = FALSE, position = "left") %>%
+  column_spec(1, bold = TRUE) %>%
+  row_spec(0, background = "#D3D3D3", color = "black", bold = TRUE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed", "bordered"), full_width = FALSE, position = "left")
+
+html_tabla
+
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**c)	Un histograma para el sueldo base anual.**</div>
+
+```{r}
+# Crear histograma
+hist(sueldo_base,
+     probability = TRUE,
+     col = "lightblue",
+     main = "Histograma con Distribución Normal",
+     xlab = "Valores")
+
+# Agregar línea de densidad normal de extremo a extremo
+curve(dnorm(x, mean = mean(sueldo_base), sd = sd(sueldo_base)),
+      col = "red",
+      lwd = 2,
+      add = TRUE)
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**d)	¿Los datos parecen estar sesgados? Explique por qué.**</div>
+
+**si esta sesgado, sesgo positivo hacia la derecha, la mnayor concentracino de los datos esta entre los 200-300, pero hay una cola más larga hacia valores altos 400, 500, 600 **
+
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**f)	¿Qué porcentaje de los superintendentes ganan más de $200,000?**</div>
+
+```{r}
+cat("El porcentaje de superintendenstes que ganan mas de $200,000 es:",porcentaje <- mean(sueldo_base > 200) * 100)
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**g)	¿Cuántos superintendentes poseen salarios superiores a $250,000?**</div>
+
+```{r}
+cat("La cantidad de superintendente que poseen salarios superiores son:",sum(sueldo_base > 250))
+
+```
+
+<div  style="font-size: 16px;display: bold;text-align: justify;">
+**h)	 ¿Cuántos superintendentes poseen salarios entre a $250,000 – $500,000?**</div>
+
+```{r}
+cat("La cantidad de superintendente que poseen salarios superiores son:",sum(sueldo_base > 250 & sueldo_base < 500))
+```
